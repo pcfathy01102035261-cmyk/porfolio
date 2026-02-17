@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Designer Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-light: #f8f9fa;
+            --accent: #38bdf8; /* Light Blue for Hover */
+            --accent-hover-text: #0f172a; /* Dark text for contrast on hover */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            transition: 0.3s;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light) !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin-left: 1rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        /* Navbar Hover: Change Text Color */
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-img {
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Hero Text Hover Effect */
+        .hero-title:hover {
+            color: var(--accent);
+            cursor: default;
+            transition: 0.3s;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        
+        /* Title Hover Animation */
+        .section-title h2:hover {
+            color: var(--accent);
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Skills Styling (New Tag Design) */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background-color: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--text-light);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Skill Tag Hover: Change Background & Text Color */
+        .skill-tag:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-hover-text); /* Text becomes dark */
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Services Cards */
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+
+        /* Card Icon Hover */
+        .service-card:hover .service-icon {
+            color: var(--accent);
+        }
+
+        .service-card h4 {
+            transition: 0.3s;
+            color: var(--text-light);
+        }
+
+        /* Card Title Hover: Change Text Color */
+        .service-card:hover h4 {
+            color: var(--accent);
+        }
+
+        .service-card p {
+            color: var(--secondary-color);
+            transition: 0.3s;
+        }
+        
+        .service-card:hover p {
+            color: #e2e8f0;
+        }
+
+        /* Portfolio Carousel */
+        .portfolio-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            background: #000;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            object-position: top;
+            transition: 0.5s;
+        }
+
+        .portfolio-overlay h4 {
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+        
+        .portfolio-overlay h4:hover {
+            color: var(--accent);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.3s;
+            padding: 20px;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+            opacity: 0.6;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Contact Form */
+        .form-control {
+            background-color: var(--bg-card);
+            border: 1px solid #334155;
+            color: white;
+            padding: 12px;
+            transition: 0.3s;
+        }
+
+        .form-control::placeholder {
+            color: #ffffff; 
+            opacity: 1;
+        }
+
+
+        .form-control:focus {
+            background-color: var(--bg-card);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #020617;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        /* Social Icon Hover */
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+            display: inline-block;
+        }
+
+        /* Owl Nav Customization */
+        .owl-nav button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent) !important;
+            color: var(--bg-dark) !important;
+            width: 40px;
+            height: 40px;
+            border-radius: 50% !important;
+            font-size: 1.2rem !important;
+            opacity: 0.7;
+        }
+        .owl-nav button:hover { opacity: 1; }
+        .owl-nav .owl-prev { left: -25px; }
+        .owl-nav .owl-next { right: -25px; }
+        
+        @media (max-width: 768px) {
+            .owl-nav button { display: none; } 
+            .hero-img { width: 250px; height: 250px; }
+            .skills-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-code me-2"></i>FATHY.DEV</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-2 text-center">
+                    <img src="https://picsum.photos/seed/webdesigner/500/500" alt="Profile" class="hero-img img-fluid">
+                </div>
+                <div class="col-lg-6 order-lg-1 mt-4 mt-lg-0">
+                    <h6 class="text-primary fw-bold text-uppercase ls-2">Hello, I am</h6>
+                    <h1 class="display-3 fw-bold mb-3 hero-title">Fathy Ahmed</h1>
+                    <h2 class="h4 text-secondary mb-4">Professional Web Designer & Developer</h2>
+                    <p class="lead mb-5 text-secondary">I craft responsive, high-performance websites with stunning visuals and clean code. Let's turn your ideas into reality.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#portfolio" class="btn btn-custom">View My Work</a>
+                        <a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-2">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Skills Updated to Tags) -->
+    <section id="about">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://picsum.photos/seed/workspace/600/400" alt="Workspace" class="img-fluid rounded-4 shadow w-100">
+                </div>
+                <div class="col-lg-6 ps-lg-5 d-flex flex-column justify-content-center">
+                    <div class="section-title text-start">
+                        <h2>About Me</h2>
+                    </div>
+                    <p class="text-secondary">With over 5 years of experience in web design and development, I specialize in building user-friendly interfaces and robust web applications. I pay attention to the smallest details to ensure the final product is pixel-perfect.</p>
+                    
+                    <h5 class="mt-4 mb-2">My Skills:</h5>
+                    <!-- Skills Container (Responsive Tags) -->
+                    <div class="skills-container">
+                        <span class="skill-tag">HTML5 & CSS3</span>
+                        <span class="skill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-tag">Bootstrap 5</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">SEO Basics</span>
+                        <span class="skill-tag">Responsive Layouts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background-color: #131c31;">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Services</h2>
+                <p class="text-secondary mt-2">What I can do for you</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="fas fa-paint-brush service-icon"></i>
+                        <h4>Web Design</h4>
+                        <p>Creating visually appealing layouts that align with your brand identity.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="fas fa-code service-icon"></i>
+                        <h4>Development</h4>
+                        <p>Building fast, responsive, and secure websites using latest technologies.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="fas fa-mobile-alt service-icon"></i>
+                        <h4>Responsive</h4>
+                        <p>Ensuring your website looks perfect on all devices and screen sizes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (Updated with 3 specific projects) -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recent Projects</h2>
+                <p class="text-secondary mt-2">My Latest Work</p>
+            </div>
+
+            <div class="owl-carousel owl-theme">
+                
+                <!-- Project 1: Final Project -->
+                <div class="item">
+                    <div class="portfolio-item">
+                        <!-- Using a placeholder image for corporate/business theme -->
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" alt="Final Project">
+                        <div class="portfolio-overlay">
+                            <h4>Final Project</h4>
+                            <p class="text-white-50 small">Corporate Landing Page</p>
+                            <a href="https://pcfathy01102035261-cmyk.github.io/final-project-first-page/" target="_blank" class="btn btn-custom btn-sm mt-2">View Project</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Exam Project -->
+                <div class="item">
+                    <div class="portfolio-item">
+                        <!-- Using a placeholder image for tech/exam theme -->
+                        <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&q=80&w=800" alt="Exam Project">
+                        <div class="portfolio-overlay">
+                            <h4>Exam Project</h4>
+                            <p class="text-white-50 small">Interactive Exam System</p>
+                            <a href="https://pcfathy01102035261-cmyk.github.io/exam/" target="_blank" class="btn btn-custom btn-sm mt-2">View Project</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: S10 Project -->
+                <div class="item">
+                    <div class="portfolio-item">
+                        <!-- Using a placeholder image for e-commerce theme -->
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?auto=format&fit=crop&q=80&w=800" alt="S10 Project">
+                        <div class="portfolio-overlay">
+                            <h4>S10 Project</h4>
+                            <p class="text-white-50 small">E-Commerce Store</p>
+                            <a href="https://pcfathy01102035261-cmyk.github.io/S10/" target="_blank" class="btn btn-custom btn-sm mt-2">View Project</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #131c31;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p class="text-secondary mt-2">Get in touch to discuss your project</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form class="bg-dark p-4 rounded-4 shadow">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control " placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="5" placeholder="Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links mb-3">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="mb-0 text-secondary">&copy; 2026 Fathy Ahmed. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Owl Carousel JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+            $(".owl-carousel").owlCarousel({
+                loop: true,
+                margin: 20,
+                nav: true,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 3000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: { items: 1 },
+                    600: { items: 2 },
+                    1000: { items: 3 }
+                }
+            });
+
+            // Navbar Scroll Effect
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 50) {
+                    $('.navbar').addClass('shadow-sm').css('padding', '0.8rem 0');
+                } else {
+                    $('.navbar').removeClass('shadow-sm').css('padding', '1.2rem 0');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
