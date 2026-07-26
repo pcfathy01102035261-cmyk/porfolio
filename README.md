@@ -1,13 +1,20 @@
-# Fathy Ahmed Portfolio
+# Fathy Portfolio
 
-Personal portfolio landing page for Fathy Ahmed Abdel Tawab Ali.
+Personal portfolio page for Fathy Ahmed Abdel Tawab Ali.
 
-## What is here
-- A dark-style hero section with contact links
-- Skills and short personal summary
-- A featured work section for selected projects
+## Preview
+Add a screenshot of the homepage here.
 
-## Notes
-- Built with plain HTML and CSS
-- Fully responsive for desktop and mobile
-- Kept simple on purpose so the work reads as a clean personal portfolio
+## Description
+A simple personal portfolio that introduces the owner, shows selected work, and gives quick contact access.
+
+## Technologies
+- HTML
+- CSS
+
+## Live Demo
+- Add your deployed link here
+
+## Files
+- `index.html`
+- `README.md`
