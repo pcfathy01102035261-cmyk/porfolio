@@ -3,7 +3,7 @@
 Personal portfolio page for Fathy Ahmed Abdel Tawab Ali.
 
 ## Preview
-Add a screenshot of the homepage here.
+![Portfolio Screenshot](assets/screenshots/desktop.png)
 
 ## Description
 A simple personal portfolio that introduces the owner, shows selected work, and gives quick contact access.
